@@ -11,32 +11,91 @@ const tokens = {
 const users = {
   'admin-token': {
     roles: ['admin'],
-    introduction: 'I am a super administrator',
+    introduction: '我是超级管理员',
     avatar: 'https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif',
-    name: 'Super Admin'
+    name: '超级管理员'
   },
   'editor-token': {
     roles: ['editor'],
-    introduction: 'I am an editor',
+    introduction: '我是编辑',
     avatar: 'https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif',
-    name: 'Normal Editor'
+    name: '普通编辑'
   }
 }
 
+let registeredUsers = {
+  admin: { password: '111111', token: 'admin-token' },
+  editor: { password: '111111', token: 'editor-token' }
+}
+
 module.exports = [
-  // user login
+  {
+    url: '/vue-admin-template/user/register',
+    type: 'post',
+    response: config => {
+      const { username, password } = config.body
+      
+      if (!username || username.trim() === '') {
+        return {
+          code: 60201,
+          message: '用户名不能为空'
+        }
+      }
+      
+      if (!password || password.length < 6) {
+        return {
+          code: 60202,
+          message: '密码不能少于6位'
+        }
+      }
+      
+      if (registeredUsers[username]) {
+        return {
+          code: 60203,
+          message: '用户名已存在'
+        }
+      }
+      
+      const token = `${username}-token`
+      registeredUsers[username] = {
+        password: password,
+        token: token
+      }
+      
+      tokens[username] = { token: token }
+      users[token] = {
+        roles: ['editor'],
+        introduction: `我是新用户 ${username}`,
+        avatar: 'https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif',
+        name: username
+      }
+      
+      return {
+        code: 20000,
+        data: { token }
+      }
+    }
+  },
+
   {
     url: '/vue-admin-template/user/login',
     type: 'post',
     response: config => {
-      const { username } = config.body
+      const { username, password } = config.body
+      const user = registeredUsers[username]
       const token = tokens[username]
 
-      // mock error
-      if (!token) {
+      if (!token || !user) {
         return {
           code: 60204,
-          message: 'Account and password are incorrect.'
+          message: '账号或密码错误'
+        }
+      }
+      
+      if (user.password !== password) {
+        return {
+          code: 60204,
+          message: '账号或密码错误'
         }
       }
 
@@ -47,7 +106,6 @@ module.exports = [
     }
   },
 
-  // get user info
   {
     url: '/vue-admin-template/user/info\.*',
     type: 'get',
@@ -55,11 +113,10 @@ module.exports = [
       const { token } = config.query
       const info = users[token]
 
-      // mock error
       if (!info) {
         return {
           code: 50008,
-          message: 'Login failed, unable to get user details.'
+          message: '登录失败，无法获取用户信息'
         }
       }
 
@@ -70,7 +127,6 @@ module.exports = [
     }
   },
 
-  // user logout
   {
     url: '/vue-admin-template/user/logout',
     type: 'post',
