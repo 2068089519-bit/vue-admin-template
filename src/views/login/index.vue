@@ -1,54 +1,61 @@
 <template>
   <div class="login-container">
-    <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" auto-complete="on" label-position="left">
+    <div class="login-box">
+      <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" auto-complete="on" label-position="left">
 
-      <div class="title-container">
-        <h3 class="title">Login Form</h3>
-      </div>
+        <div class="title-container">
+          <h3 class="title">用户登录</h3>
+        </div>
 
-      <el-form-item prop="username">
-        <span class="svg-container">
-          <svg-icon icon-class="user" />
-        </span>
-        <el-input
-          ref="username"
-          v-model="loginForm.username"
-          placeholder="Username"
-          name="username"
-          type="text"
-          tabindex="1"
-          auto-complete="on"
-        />
-      </el-form-item>
+        <el-form-item prop="username">
+          <span class="svg-container">
+            <svg-icon icon-class="user" />
+          </span>
+          <el-input
+            ref="username"
+            v-model="loginForm.username"
+            placeholder="用户名"
+            name="username"
+            type="text"
+            tabindex="1"
+            auto-complete="on"
+          />
+        </el-form-item>
 
-      <el-form-item prop="password">
-        <span class="svg-container">
-          <svg-icon icon-class="password" />
-        </span>
-        <el-input
-          :key="passwordType"
-          ref="password"
-          v-model="loginForm.password"
-          :type="passwordType"
-          placeholder="Password"
-          name="password"
-          tabindex="2"
-          auto-complete="on"
-          @keyup.enter.native="handleLogin"
-        />
-        <span class="show-pwd" @click="showPwd">
-          <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
-        </span>
-      </el-form-item>
+        <el-form-item prop="password">
+          <span class="svg-container">
+            <svg-icon icon-class="password" />
+          </span>
+          <el-input
+            :key="passwordType"
+            ref="password"
+            v-model="loginForm.password"
+            :type="passwordType"
+            placeholder="密码"
+            name="password"
+            tabindex="2"
+            auto-complete="on"
+            @keyup.enter.native="handleLogin"
+          />
+          <span class="show-pwd" @click="showPwd">
+            <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
+          </span>
+        </el-form-item>
 
-      <el-button :loading="loading" type="primary" style="width:100%;margin-bottom:30px;" @click.native.prevent="handleLogin">Login</el-button>
+        <el-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登 录</el-button>
 
-      <div class="tips">
-        <span style="margin-right:20px;">username: admin</span>
-        <span> password: any</span>
-      </div>
+        <div class="tips">
+          <span>用户名：admin / editor</span>
+          <span>密码：任意6位字符</span>
+        </div>
 
-    </el-form>
+        <div class="switch-link">
+          <span>还没有账号？</span>
+          <router-link to="/register" class="register-link">立即注册</router-link>
+        </div>
+
+      </el-form>
+    </div>
   </div>
 </template>
 
@@ -60,14 +67,14 @@ export default {
   data() {
     const validateUsername = (rule, value, callback) => {
       if (!validUsername(value)) {
-        callback(new Error('Please enter the correct user name'))
+        callback(new Error('请输入正确的用户名'))
       } else {
         callback()
       }
     }
     const validatePassword = (rule, value, callback) => {
       if (value.length < 6) {
-        callback(new Error('The password can not be less than 6 digits'))
+        callback(new Error('密码不能少于6位'))
       } else {
         callback()
       }
@@ -116,7 +123,7 @@ export default {
             this.loading = false
           })
         } else {
-          console.log('error submit!!')
+          console.log('提交错误!!')
           return false
         }
       })
@@ -127,8 +134,6 @@ export default {
 
 <style lang="scss">
 /* 修复input 背景不协调 和光标变色 */
-/* Detail see https://github.com/PanJiaChen/vue-element-admin/pull/927 */
-
 $bg:#283443;
 $light_gray:#fff;
 $cursor: #fff;
@@ -173,33 +178,74 @@ $cursor: #fff;
 </style>
 
 <style lang="scss" scoped>
-$bg:#2d3a4b;
+$bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+$card-bg: rgba(255, 255, 255, 0.95);
 $dark_gray:#889aa4;
 $light_gray:#eee;
+$primary-color: #667eea;
 
 .login-container {
   min-height: 100%;
   width: 100%;
-  background-color: $bg;
+  background: $bg;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .login-box {
+    background: $card-bg;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px 50px;
+    width: 480px;
+    max-width: 90%;
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 
   .login-form {
     position: relative;
-    width: 520px;
-    max-width: 100%;
-    padding: 160px 35px 0;
+    width: 100%;
     margin: 0 auto;
-    overflow: hidden;
   }
 
   .tips {
-    font-size: 14px;
-    color: #fff;
-    margin-bottom: 10px;
+    font-size: 13px;
+    color: #909399;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.8;
 
     span {
-      &:first-of-type {
-        margin-right: 16px;
+      display: block;
+    }
+  }
+
+  .switch-link {
+    text-align: center;
+    font-size: 14px;
+    color: #909399;
+
+    .register-link {
+      color: $primary-color;
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 5px;
+      transition: all 0.3s;
+
+      &:hover {
+        color: darken($primary-color, 10%);
       }
     }
   }
@@ -214,13 +260,15 @@ $light_gray:#eee;
 
   .title-container {
     position: relative;
+    margin-bottom: 30px;
 
     .title {
-      font-size: 26px;
-      color: $light_gray;
-      margin: 0px auto 40px auto;
+      font-size: 28px;
+      color: #303133;
+      margin: 0;
       text-align: center;
-      font-weight: bold;
+      font-weight: 600;
+      letter-spacing: 1px;
     }
   }
 
@@ -232,6 +280,45 @@ $light_gray:#eee;
     color: $dark_gray;
     cursor: pointer;
     user-select: none;
+  }
+
+  .login-btn {
+    width: 100%;
+    margin-bottom: 20px;
+    background: $primary-color;
+    border: none;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    border-radius: 8px;
+    transition: all 0.3s;
+
+    &:hover {
+      background: darken($primary-color, 5%);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+  }
+
+  // 覆盖表单元素样式
+  :deep(.el-form-item) {
+    border: 1px solid #e4e7ed;
+    background: #fff;
+    border-radius: 8px;
+    transition: all 0.3s;
+
+    &:hover {
+      border-color: $primary-color;
+    }
+
+    &.is-error {
+      border-color: #f56c6c;
+    }
+  }
+
+  :deep(.el-input__inner) {
+    background: transparent !important;
+    color: #606266 !important;
   }
 }
 </style>
