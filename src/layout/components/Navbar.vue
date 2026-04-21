@@ -60,12 +60,15 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+$primary-color: #667eea;
+$secondary-color: #764ba2;
+
 .navbar {
   height: 50px;
   overflow: hidden;
   position: relative;
-  background: #fff;
-  box-shadow: 0 1px 4px rgba(0,21,41,.08);
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 
   .hamburger-container {
     line-height: 46px;
@@ -74,9 +77,10 @@ export default {
     cursor: pointer;
     transition: background .3s;
     -webkit-tap-highlight-color:transparent;
+    color: #fff;
 
     &:hover {
-      background: rgba(0, 0, 0, .025)
+      background: rgba(255, 255, 255, 0.1)
     }
   }
 
@@ -98,7 +102,7 @@ export default {
       padding: 0 8px;
       height: 100%;
       font-size: 18px;
-      color: #5a5e66;
+      color: #fff;
       vertical-align: text-bottom;
 
       &.hover-effect {
@@ -106,7 +110,7 @@ export default {
         transition: background .3s;
 
         &:hover {
-          background: rgba(0, 0, 0, .025)
+          background: rgba(255, 255, 255, 0.1)
         }
       }
     }
@@ -122,7 +126,8 @@ export default {
           cursor: pointer;
           width: 40px;
           height: 40px;
-          border-radius: 10px;
+          border-radius: 50%;
+          border: 2px solid rgba(255, 255, 255, 0.3);
         }
 
         .el-icon-caret-bottom {
@@ -131,6 +136,7 @@ export default {
           right: -20px;
           top: 25px;
           font-size: 12px;
+          color: #fff;
         }
       }
     }
